@@ -1,0 +1,82 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "color": {
+    "background": {
+      "canvas": { "$type": "color", "$value": "{color.neutral.50}" },
+      "surface": { "$type": "color", "$value": "{color.neutral.0}" },
+      "surfaceLow": { "$type": "color", "$value": "{color.neutral.50}" },
+      "surfaceElevated": { "$type": "color", "$value": "{color.neutral.100}" },
+      "surfaceHigh": { "$type": "color", "$value": "{color.neutral.200}" },
+      "inverse": { "$type": "color", "$value": "{color.neutral.900}" }
+    },
+    "content": {
+      "primary": { "$type": "color", "$value": "{color.brand.teal900}" },
+      "secondary": { "$type": "color", "$value": "{color.neutral.500}" },
+      "disabled": { "$type": "color", "$value": "{color.neutral.600}" },
+      "inverse": { "$type": "color", "$value": "{color.neutral.0}" },
+      "onPrimary": { "$type": "color", "$value": "{color.neutral.0}" }
+    },
+    "action": {
+      "primary": { "$type": "color", "$value": "{color.brand.teal700}" },
+      "primaryContainer": { "$type": "color", "$value": "{color.brand.teal100}" },
+      "onPrimaryContainer": { "$type": "color", "$value": "{color.brand.teal900}" },
+      "secondary": { "$type": "color", "$value": "{color.brand.teal900}" },
+      "secondaryContainer": { "$type": "color", "$value": "{color.brand.teal50}" },
+      "onSecondaryContainer": { "$type": "color", "$value": "{color.brand.teal900}" },
+      "destructive": { "$type": "color", "$value": "{color.functional.red600}" },
+      "onDestructive": { "$type": "color", "$value": "{color.neutral.0}" },
+      "disabledContainer": { "$type": "color", "$value": "{color.brand.teal200}" }
+    },
+    "border": {
+      "default": { "$type": "color", "$value": "{color.neutral.200}" },
+      "strong": { "$type": "color", "$value": "{color.neutral.400}" },
+      "focused": { "$type": "color", "$value": "{color.brand.teal700}" },
+      "disabled": { "$type": "color", "$value": "{color.brand.teal200}" },
+      "error": { "$type": "color", "$value": "{color.functional.red600}" }
+    },
+    "feedback": {
+      "success": { "$type": "color", "$value": "{color.functional.green700}" },
+      "onSuccess": { "$type": "color", "$value": "{color.neutral.0}" },
+      "successContainer": { "$type": "color", "$value": "{color.functional.green100}" },
+      "warning": { "$type": "color", "$value": "{color.functional.amber700}" },
+      "onWarning": { "$type": "color", "$value": "{color.neutral.0}" },
+      "warningContainer": { "$type": "color", "$value": "{color.functional.amber100}" },
+      "error": { "$type": "color", "$value": "{color.functional.red600}" },
+      "onError": { "$type": "color", "$value": "{color.neutral.0}" },
+      "errorContainer": { "$type": "color", "$value": "{color.functional.red100}" },
+      "onErrorContainer": { "$type": "color", "$value": "{color.functional.red900}" },
+      "info": { "$type": "color", "$value": "{color.brand.teal700}" },
+      "onInfo": { "$type": "color", "$value": "{color.neutral.0}" },
+      "infoContainer": { "$type": "color", "$value": "{color.brand.teal100}" }
+    },
+    "selection": {
+      "active": { "$type": "color", "$value": "{color.brand.teal100}" },
+      "onActive": { "$type": "color", "$value": "{color.brand.teal900}" },
+      "inactive": { "$type": "color", "$value": "{color.neutral.50}" },
+      "onInactive": { "$type": "color", "$value": "{color.brand.teal900}" }
+    },
+    "accent": {
+      "highlight": { "$type": "color", "$value": "{color.brand.mint400}" },
+      "onHighlight": { "$type": "color", "$value": "{color.brand.mint950}" },
+      "brandSecondary": { "$type": "color", "$value": "{color.brand.teal500}" }
+    }
+  },
+  "spacing": {
+    "screen": { "horizontal": { "$type": "dimension", "$value": "{spacing.250}" } },
+    "section": { "vertical": { "$type": "dimension", "$value": "{spacing.300}" } },
+    "content": {
+      "inline": { "$type": "dimension", "$value": "{spacing.100}" },
+      "stack": { "$type": "dimension", "$value": "{spacing.150}" }
+    },
+    "component": { "internal": { "$type": "dimension", "$value": "{spacing.200}" } },
+    "list": { "item": { "$type": "dimension", "$value": "{spacing.150}" } },
+    "touchTargetMin": { "$type": "dimension", "$value": "{spacing.600}" }
+  },
+  "shape": {
+    "container": { "$type": "dimension", "$value": "{radius.200}" },
+    "interactive": { "$type": "dimension", "$value": "{radius.full}" },
+    "overlay": { "$type": "dimension", "$value": "{radius.350}" },
+    "badge": { "$type": "dimension", "$value": "{radius.full}" },
+    "input": { "$type": "dimension", "$value": "{radius.200}" }
+  }
+}

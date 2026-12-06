@@ -1,0 +1,89 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "button": {
+    "primary": {
+      "background": {
+        "default": { "$type": "color", "$value": "{color.action.primary}" },
+        "disabled": { "$type": "color", "$value": "{color.action.disabledContainer}" }
+      },
+      "content": {
+        "default": { "$type": "color", "$value": "{color.content.onPrimary}" },
+        "disabled": { "$type": "color", "$value": "{color.content.disabled}" }
+      },
+      "padding": {
+        "horizontal": { "$type": "dimension", "$value": "{spacing.300}" },
+        "vertical": { "$type": "dimension", "$value": "{spacing.150}" }
+      },
+      "shape": { "$type": "dimension", "$value": "{shape.interactive}" },
+      "minHeight": { "$type": "dimension", "$value": "{spacing.touchTargetMin}" }
+    },
+    "secondary": {
+      "background": {
+        "default": { "$type": "color", "$value": "{color.background.surface}" },
+        "disabled": { "$type": "color", "$value": "{color.action.disabledContainer}" }
+      },
+      "content": {
+        "default": { "$type": "color", "$value": "{color.action.primary}" },
+        "disabled": { "$type": "color", "$value": "{color.content.disabled}" }
+      },
+      "border": {
+        "default": { "$type": "color", "$value": "{color.action.primary}" },
+        "disabled": { "$type": "color", "$value": "{color.border.disabled}" }
+      }
+    },
+    "destructive": {
+      "background": { "default": { "$type": "color", "$value": "{color.action.destructive}" } },
+      "content": { "default": { "$type": "color", "$value": "{color.action.onDestructive}" } }
+    }
+  },
+  "card": {
+    "background": { "$type": "color", "$value": "{color.background.surface}" },
+    "backgroundElevated": { "$type": "color", "$value": "{color.background.surfaceElevated}" },
+    "border": { "$type": "color", "$value": "{color.border.default}" },
+    "selectedBorder": { "$type": "color", "$value": "{color.border.focused}" },
+    "padding": { "$type": "dimension", "$value": "{spacing.component.internal}" },
+    "shape": { "$type": "dimension", "$value": "{shape.container}" }
+  },
+  "input": {
+    "background": { "$type": "color", "$value": "{color.background.surface}" },
+    "backgroundDisabled": { "$type": "color", "$value": "{color.background.surfaceElevated}" },
+    "border": {
+      "default": { "$type": "color", "$value": "{color.border.default}" },
+      "focused": { "$type": "color", "$value": "{color.border.focused}" },
+      "error": { "$type": "color", "$value": "{color.border.error}" },
+      "disabled": { "$type": "color", "$value": "{color.border.disabled}" }
+    },
+    "shape": { "$type": "dimension", "$value": "{shape.input}" },
+    "minHeight": { "$type": "dimension", "$value": "{spacing.touchTargetMin}" }
+  },
+  "badge": {
+    "shape": { "$type": "dimension", "$value": "{shape.badge}" },
+    "success": {
+      "background": { "$type": "color", "$value": "{color.feedback.successContainer}" },
+      "content": { "$type": "color", "$value": "{color.feedback.success}" }
+    },
+    "warning": {
+      "background": { "$type": "color", "$value": "{color.feedback.warningContainer}" },
+      "content": { "$type": "color", "$value": "{color.feedback.warning}" }
+    },
+    "error": {
+      "background": { "$type": "color", "$value": "{color.feedback.errorContainer}" },
+      "content": { "$type": "color", "$value": "{color.feedback.onErrorContainer}" }
+    },
+    "info": {
+      "background": { "$type": "color", "$value": "{color.feedback.infoContainer}" },
+      "content": { "$type": "color", "$value": "{color.action.onPrimaryContainer}" }
+    },
+    "accent": {
+      "background": { "$type": "color", "$value": "{color.accent.highlight}" },
+      "content": { "$type": "color", "$value": "{color.accent.onHighlight}" }
+    }
+  },
+  "bottomSheet": {
+    "background": { "$type": "color", "$value": "{color.background.surface}" },
+    "shape": { "$type": "dimension", "$value": "{shape.overlay}" },
+    "handle": {
+      "color": { "$type": "color", "$value": "{color.border.strong}" }
+    }
+  }
+}

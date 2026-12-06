@@ -1,0 +1,64 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "color": {
+    "background": {
+      "canvas": { "$type": "color", "$value": "{color.darkNeutral.950}" },
+      "surface": { "$type": "color", "$value": "{color.darkNeutral.900}" },
+      "surfaceLow": { "$type": "color", "$value": "{color.darkNeutral.850}" },
+      "surfaceElevated": { "$type": "color", "$value": "{color.darkNeutral.750}" },
+      "surfaceHigh": { "$type": "color", "$value": "{color.darkNeutral.700}" },
+      "inverse": { "$type": "color", "$value": "{color.darkNeutral.100}" }
+    },
+    "content": {
+      "primary": { "$type": "color", "$value": "{color.darkNeutral.100}" },
+      "secondary": { "$type": "color", "$value": "{color.darkNeutral.300}" },
+      "disabled": { "$type": "color", "$value": "{color.darkNeutral.400}" },
+      "inverse": { "$type": "color", "$value": "{color.brand.teal900}" },
+      "onPrimary": { "$type": "color", "$value": "{color.skyTeal.900}" }
+    },
+    "action": {
+      "primary": { "$type": "color", "$value": "{color.skyTeal.300}" },
+      "primaryContainer": { "$type": "color", "$value": "{color.skyTeal.800}" },
+      "onPrimaryContainer": { "$type": "color", "$value": "{color.skyTeal.100}" },
+      "secondary": { "$type": "color", "$value": "{color.skyTeal.200}" },
+      "secondaryContainer": { "$type": "color", "$value": "{color.darkNeutral.800}" },
+      "onSecondaryContainer": { "$type": "color", "$value": "{color.skyTeal.150}" },
+      "destructive": { "$type": "color", "$value": "{color.functional.red200}" },
+      "onDestructive": { "$type": "color", "$value": "{color.functional.red950}" },
+      "disabledContainer": { "$type": "color", "$value": "{color.darkNeutral.650}" }
+    },
+    "border": {
+      "default": { "$type": "color", "$value": "{color.darkNeutral.600}" },
+      "strong": { "$type": "color", "$value": "{color.neutral.500}" },
+      "focused": { "$type": "color", "$value": "{color.skyTeal.300}" },
+      "disabled": { "$type": "color", "$value": "{color.darkNeutral.650}" },
+      "error": { "$type": "color", "$value": "{color.functional.red200}" }
+    },
+    "feedback": {
+      "success": { "$type": "color", "$value": "{color.brand.mint400}" },
+      "onSuccess": { "$type": "color", "$value": "{color.brand.mint950}" },
+      "successContainer": { "$type": "color", "$value": "{color.skyTeal.800}" },
+      "warning": { "$type": "color", "$value": "{color.brand.orange500}" },
+      "onWarning": { "$type": "color", "$value": "{color.brand.mint950}" },
+      "warningContainer": { "$type": "color", "$value": "{color.darkNeutral.750}" },
+      "error": { "$type": "color", "$value": "{color.functional.red200}" },
+      "onError": { "$type": "color", "$value": "{color.functional.red950}" },
+      "errorContainer": { "$type": "color", "$value": "{color.functional.red900}" },
+      "onErrorContainer": { "$type": "color", "$value": "{color.functional.red100}" },
+      "info": { "$type": "color", "$value": "{color.skyTeal.300}" },
+      "onInfo": { "$type": "color", "$value": "{color.skyTeal.900}" },
+      "infoContainer": { "$type": "color", "$value": "{color.skyTeal.800}" }
+    },
+    "selection": {
+      "active": { "$type": "color", "$value": "{color.skyTeal.800}" },
+      "onActive": { "$type": "color", "$value": "{color.skyTeal.100}" },
+      "inactive": { "$type": "color", "$value": "{color.darkNeutral.750}" },
+      "onInactive": { "$type": "color", "$value": "{color.darkNeutral.100}" }
+    },
+    "accent": {
+      "highlight": { "$type": "color", "$value": "{color.brand.mint400}" },
+      "onHighlight": { "$type": "color", "$value": "{color.brand.mint950}" },
+      "brandSecondary": { "$type": "color", "$value": "{color.brand.teal500}" }
+    }
+  }
+}
