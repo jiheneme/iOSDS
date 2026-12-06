@@ -6,10 +6,10 @@ import Testing
 @Suite("ElectraDesignSystem")
 struct ElectraDesignSystemTests {
 
-    /// Vérifie que les textes restent toujours bien lisibles sur leurs fonds, aussi bien en thème clair qu'en thème sombre.
-    /// Cela garantit le respect des règles d'accessibilité visuelle pour les boutons, cartes, messages et badges.
-    @Test("Les thèmes clair et sombre respectent le contraste WCAG AA")
-    func lightAndDarkThemesHaveValidWcagAaContrast() {
+    /// Verifies that text remains readable on its background in both light and dark themes.
+    /// Ensures visual accessibility compliance (>= 4.5:1 contrast ratio) across buttons, cards, banners, and badges.
+    @Test("Light and dark themes meet >= 4.5:1 text contrast")
+    func lightAndDarkThemesMeetMinimumContrast() {
         let light = electraLightColors()
         let dark = electraDarkColors()
 
@@ -42,17 +42,17 @@ struct ElectraDesignSystemTests {
         }
     }
 
-    /// S'assure que le Design System reste neutre et ne contient aucun terme lié à un métier ou cas d'usage précis.
-    /// Les écrans applicatifs gardent ainsi toute liberté d'adapter les composants à leur propre domaine.
-    @Test("Les tokens du Design System sont strictement neutres vis-à-vis du métier")
+    /// Ensures the design system remains domain-neutral and contains no business-specific terms.
+    /// Feature screens remain free to adapt generic components to their own domain.
+    @Test("Design system tokens are strictly domain-agnostic")
     func designSystemTokensAreDomainAgnostic() throws {
         let tokenDir = try resolveDesignTokensDirectory()
         let lightObject = try parseJsonObject(at: tokenDir.appendingPathComponent("semantic.light.json"))
         let darkObject = try parseJsonObject(at: tokenDir.appendingPathComponent("semantic.dark.json"))
 
-        let lightTokens = flattenDtcgTokens(lightObject)
-        let darkTokens = flattenDtcgTokens(darkObject)
-        let forbiddenPrefixes = ["color.charging.", "color.loyalty.", "color.rfid."]
+        let lightTokens = flattenJsonTokens(lightObject)
+        let darkTokens = flattenJsonTokens(darkObject)
+        let forbiddenPrefixes = ["color.charging.", "color.loyalty.", "color.access."]
 
         for key in Array(lightTokens.keys) + Array(darkTokens.keys) {
             for prefix in forbiddenPrefixes {
@@ -64,9 +64,9 @@ struct ElectraDesignSystemTests {
         }
     }
 
-    /// Contrôle que les règles de base du thème (espacements, tailles tactiles, animations, typographie) s'assemblent correctement pour les composants.
-    /// On vérifie ainsi que les boutons et champs gardent une taille confortable au toucher et que les deux thèmes fonctionnent sans valeur manquante.
-    @Test("Les fondations et tokens de composants s'assemblent sans erreur")
+    /// Verifies that core theme rules (spacing, touch targets, animations, typography) assemble cleanly for components.
+    /// Ensures buttons and inputs maintain comfortable touch targets and both themes build with no missing values.
+    @Test("Foundations and component tokens assemble cleanly")
     func componentTokensAndFoundationsBuildCleanly() {
         let spacing = defaultElectraSpacing()
         let shapes = defaultElectraShapes()
@@ -106,15 +106,15 @@ struct ElectraDesignSystemTests {
         #expect(!typography.bodyMedium.isTabularNumbers)
     }
 
-    /// Vérifie que les fichiers de définition des styles sont cohérents, complets et ne contiennent aucune référence cassée ou en boucle.
-    /// Cela évite qu'un changement de couleur ou de style casse un thème lors d'une mise à jour.
-    @Test("Les fichiers DTCG JSON résolvent tous leurs alias sans cycle")
-    func dtcgJsonTokenFilesResolveAllAliasesWithoutCycles() throws {
+    /// Verifies that JSON token definition files are consistent, complete, and contain no broken or circular references.
+    /// Prevents color or style updates from breaking a theme during token changes.
+    @Test("JSON token files resolve all aliases without cycles")
+    func jsonTokenFilesResolveAllAliasesWithoutCycles() throws {
         let tokenDir = try resolveDesignTokensDirectory()
-        let primitiveTokens = flattenDtcgTokens(try parseJsonObject(at: tokenDir.appendingPathComponent("primitives.json")))
-        let lightTokens = flattenDtcgTokens(try parseJsonObject(at: tokenDir.appendingPathComponent("semantic.light.json")))
-        let darkTokens = flattenDtcgTokens(try parseJsonObject(at: tokenDir.appendingPathComponent("semantic.dark.json")))
-        let componentTokens = flattenDtcgTokens(try parseJsonObject(at: tokenDir.appendingPathComponent("components.json")))
+        let primitiveTokens = flattenJsonTokens(try parseJsonObject(at: tokenDir.appendingPathComponent("primitives.json")))
+        let lightTokens = flattenJsonTokens(try parseJsonObject(at: tokenDir.appendingPathComponent("semantic.light.json")))
+        let darkTokens = flattenJsonTokens(try parseJsonObject(at: tokenDir.appendingPathComponent("semantic.dark.json")))
+        let componentTokens = flattenJsonTokens(try parseJsonObject(at: tokenDir.appendingPathComponent("components.json")))
 
         #expect(!primitiveTokens.isEmpty)
         #expect(!lightTokens.isEmpty)
@@ -141,9 +141,9 @@ struct ElectraDesignSystemTests {
         }
     }
 
-    /// S'assure que les composants visuels utilisent uniquement les styles du thème et jamais de couleurs ou de dimensions figées en dur.
-    /// Ainsi, une évolution globale du Design System se propage automatiquement à tous les composants.
-    @Test("Les composants ne contiennent ni valeurs brutes ni imports de primitives")
+    /// Ensures visual components rely strictly on theme tokens and never on hardcoded colors or dimensions.
+    /// Guarantees that global design system updates propagate automatically to every component.
+    @Test("Components contain no raw values or primitive imports")
     func componentsContainNoRawValuesOrPrimitiveImports() throws {
         let componentsDir = packageRootDirectory()
             .appendingPathComponent("Sources/ElectraDesignSystem/Components", isDirectory: true)
@@ -214,7 +214,7 @@ struct ElectraDesignSystemTests {
         return object
     }
 
-    private func flattenDtcgTokens(_ node: [String: Any], prefix: String = "") -> [String: Any] {
+    private func flattenJsonTokens(_ node: [String: Any], prefix: String = "") -> [String: Any] {
         if let value = node["$value"] {
             return [prefix: value]
         }
@@ -223,7 +223,7 @@ struct ElectraDesignSystemTests {
             if key.hasPrefix("$") { continue }
             let nextPrefix = prefix.isEmpty ? key : "\(prefix).\(key)"
             if let nested = value as? [String: Any] {
-                for (nestedKey, nestedValue) in flattenDtcgTokens(nested, prefix: nextPrefix) {
+                for (nestedKey, nestedValue) in flattenJsonTokens(nested, prefix: nextPrefix) {
                     result[nestedKey] = nestedValue
                 }
             }

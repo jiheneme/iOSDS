@@ -6,12 +6,12 @@
 
 Provide a scalable, semantic-first, token-driven native iOS design system built with SwiftUI and distributed as an independent Swift Package.
 
-- **MUST** maintain a single platform-independent DTCG token source of truth under `design-tokens/`.
+- **MUST** maintain a single platform-independent JSON token source of truth under `design-tokens/`.
 - **MUST** separate primitives, semantic roles, component tokens, themes, and SwiftUI implementations.
 - **MUST NOT** hardcode visual styling (raw hex colors, `Color(red:...)`, point padding/frames, or primitive references) inside `Components/`.
 - **MUST** favor composition, typed variants, accessibility, and independent package evolution.
-- **MUST** distinguish observed visual properties from proposed dark-theme or HIG values in `ElectraPrimitives`.
-- **MUST** keep the design system 100% domain-agnostic (zero business terminology such as EV charging, loyalty, or RFID, and zero networking or state-management dependencies).
+- **MUST** distinguish observed visual properties from proposed dark-theme or Apple Human Interface Guidelines values in `ElectraPrimitives`.
+- **MUST** keep the design system 100% domain-agnostic (zero business terminology such as vehicle charging, loyalty, or access passes, and zero networking or state-management dependencies).
 - **MUST** make every component customizable from feature layers via typed `*Defaults` factories and semantic overrides (`colors`, `textStyle`, `shape`, `contentPadding`).
 - **MUST** enforce architectural and accessibility invariants through automated `Swift Testing` checks.
 
@@ -80,7 +80,7 @@ All components live in `Sources/ElectraDesignSystem/Components/`, one component 
 
 ## 5. Accessibility & Localization
 
-- **Contrast**: All Light and Dark semantic foreground/background pairs target WCAG AA (>= 4.5:1 for normal text).
+- **Contrast**: All Light and Dark semantic foreground/background pairs meet at least a 4.5:1 accessibility contrast ratio for normal text.
 - **Touch Targets**: Interactive controls enforce a minimum 48pt hit area (`theme.spacing.touchTargetMin`).
 - **VoiceOver**: Meaningful accessibility labels, `.isButton`/`.isHeader`/`.isSelected` traits, combined elements where appropriate, and `.accessibilityHidden(true)` on decorative icons and dividers.
 - **Reduced Motion**: `ElectraMotion` returns `nil` animations when `accessibilityReduceMotion` is enabled.
@@ -129,8 +129,8 @@ All components live in `Sources/ElectraDesignSystem/Components/`, one component 
 
 `Tests/ElectraDesignSystemTests/ElectraDesignSystemTests.swift` runs on every test pass to guarantee:
 
-1. **WCAG AA Contrast** across all Light and Dark semantic pairs.
+1. **Text Contrast (`>= 4.5:1`)** across all Light and Dark semantic pairs.
 2. **Domain Neutrality** across `semantic.light.json` and `semantic.dark.json`.
 3. **Foundations & Component Contracts** integrity (48pt touch targets, zero baseline elevation, reduced-motion handling, tabular numerals).
-4. **DTCG Alias Integrity** (Light/Dark parity and cycle-free `{alias}` resolution across all four JSON specs).
+4. **JSON Token Alias Integrity** (Light/Dark parity and cycle-free `{alias}` resolution across all four JSON specs).
 5. **Strict Token Usage in Components** (rejects `ElectraPrimitives`, hex literals, raw `Color(...)`, and hardcoded numeric `.padding` / `.frame` values under `Components/`).

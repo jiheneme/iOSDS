@@ -7,7 +7,7 @@ import SwiftUI
 ///
 /// Provenance legend:
 /// - [Observed]: Extracted from Electra showcase / visual references.
-/// - [Proposed]: Proposed for Night Driving dark polarity or standard Apple HIG scale.
+/// - [Proposed]: Proposed for Night Driving dark polarity or standard Apple Human Interface Guidelines scale.
 internal enum ElectraPrimitives {
 
     internal struct ColorToken: Sendable, Equatable {
@@ -72,7 +72,7 @@ internal enum ElectraPrimitives {
         static let darkNeutral300 = ColorToken(hex: 0x9FB2B8)
         static let darkNeutral100 = ColorToken(hex: 0xE6F1F3)
 
-        // Functional Palette [Observed / WCAG AA verified]
+        // Functional Palette [Observed / >= 4.5:1 contrast verified]
         static let green600 = ColorToken(hex: 0x2A8247)
         static let green700 = ColorToken(hex: 0x1F6E39)
         static let green100 = ColorToken(hex: 0xDCFCE7)

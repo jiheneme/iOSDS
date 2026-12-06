@@ -1,6 +1,6 @@
 # ElectraDesignSystem (iOS SwiftUI)
 
-Standalone, modular, domain-agnostic SwiftUI Design System distributed as a Swift Package (`Package.swift` + DTCG `design-tokens/` specs + `Swift Testing` suite).
+Standalone, modular, domain-agnostic SwiftUI Design System distributed as a Swift Package (`Package.swift` + JSON `design-tokens/` specs + `Swift Testing` suite).
 
 ## Requirements
 
@@ -23,7 +23,7 @@ Then add `"ElectraDesignSystem"` to your target's dependencies.
 ## Architecture & Rules
 
 - **Strict Token Layering**: `Components` → `ComponentTokens` / `Foundations` → `SemanticTokens` → `Primitives` (`internal enum ElectraPrimitives`). Components never access raw primitives, hex values, or hardcoded layout dimensions.
-- **100% Domain-Agnostic**: Zero business-specific concepts (`charging`, `loyalty`, `rfid`, etc.). Feature screens specialize components via semantic parameters (`tone`, `variant`, `colors`, `textStyle`, `shape`, `contentPadding`).
+- **100% Domain-Agnostic**: Zero business-specific concepts (`charging`, `loyalty`, `access passes`, etc.). Feature screens specialize components via semantic parameters (`tone`, `variant`, `colors`, `textStyle`, `shape`, `contentPadding`).
 - **One Component Per File**: Each visual component and `*Defaults` contract lives in its own dedicated Swift file (`Badge/`, `BottomSheet/`, `Button/`, `Card/`, `Divider/`, `Feedback/`, `Input/`, `Navigation/`).
 - **Non-Rendering Foundations**: `Foundations/` defines contracts only (`Spacing`, `Shapes`, `Elevation`, `Iconography`, `Motion`, `Typography`, `Theme`). Rendering dividers belong in `Components/Divider/ElectraDivider.swift`.
 - **Localized Strings & Isolated Previews**: Built-in accessibility and preview labels come from `Resources/{en,fr}.lproj/Localizable.strings` via `ElectraStrings` (`Bundle.module`), and all `#Preview` blocks are wrapped in `#if DEBUG` inside `Previews/ElectraDesignSystemPreviews.swift`.
@@ -90,10 +90,10 @@ xcodebuild test -scheme ElectraDesignSystem -destination 'platform=iOS Simulator
 
 The `ElectraDesignSystemTests` suite enforces:
 
-- **WCAG AA Contrast** (`lightAndDarkThemesHaveValidWcagAaContrast`): Validates >= 4.5:1 contrast across Light and Dark semantic foreground/background pairs.
-- **Domain Neutrality** (`designSystemTokensAreDomainAgnostic`): Ensures no business-specific prefix leaks into semantic DTCG tokens.
+- **Text Contrast (`>= 4.5:1`)** (`lightAndDarkThemesMeetMinimumContrast`): Validates >= 4.5:1 contrast across Light and Dark semantic foreground/background pairs.
+- **Domain Neutrality** (`designSystemTokensAreDomainAgnostic`): Ensures no business-specific prefix leaks into semantic JSON tokens.
 - **Foundations & Component Contracts** (`componentTokensAndFoundationsBuildCleanly`): Verifies >= 48pt minimum touch targets, zero baseline elevation, reduced-motion support, and tabular numeral rules.
-- **DTCG Alias Resolution** (`dtcgJsonTokenFilesResolveAllAliasesWithoutCycles`): Verifies Light/Dark parity and cycle-free `{alias}` resolution across `design-tokens/`.
+- **Token Alias Resolution** (`jsonTokenFilesResolveAllAliasesWithoutCycles`): Verifies Light/Dark parity and cycle-free `{alias}` resolution across `design-tokens/`.
 - **No Raw Values in Components** (`componentsContainNoRawValuesOrPrimitiveImports`): Scans `Sources/ElectraDesignSystem/Components/` to reject primitive references, raw `Color(...)`, hex literals, and hardcoded point padding/frames.
 
 See [DESIGN.md](./DESIGN.md) for the complete architecture and token specification.
