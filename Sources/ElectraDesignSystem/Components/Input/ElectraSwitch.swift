@@ -33,10 +33,15 @@ public struct ElectraSwitch: View {
         labelColor: Color? = nil,
         checkedTrackColor: Color? = nil,
         enabled: Bool = true,
-        onCheckedChange: @escaping (Bool) -> Void
+        onCheckedChange: @escaping @MainActor @Sendable (Bool) -> Void
     ) {
         self.init(
-            isOn: Binding(get: { checked }, set: onCheckedChange),
+            isOn: Binding(
+                get: { checked },
+                set: { newValue in
+                    MainActor.assumeIsolated { onCheckedChange(newValue) }
+                }
+            ),
             label: label,
             labelStyle: labelStyle,
             labelColor: labelColor,

@@ -38,10 +38,15 @@ public struct ElectraSearchField: View {
         shape: ElectraShape? = nil,
         clearContentDescription: String? = nil,
         onSubmit: (() -> Void)? = nil,
-        onQueryChange: @escaping (String) -> Void
+        onQueryChange: @escaping @MainActor @Sendable (String) -> Void
     ) {
         self.init(
-            query: Binding(get: { query }, set: onQueryChange),
+            query: Binding(
+                get: { query },
+                set: { newValue in
+                    MainActor.assumeIsolated { onQueryChange(newValue) }
+                }
+            ),
             placeholder: placeholder,
             colors: colors,
             textStyle: textStyle,

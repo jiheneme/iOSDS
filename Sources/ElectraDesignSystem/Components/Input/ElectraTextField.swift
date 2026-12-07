@@ -73,11 +73,16 @@ public struct ElectraTextField<TrailingContent: View>: View {
         leadingSystemImage: String? = nil,
         submitLabel: SubmitLabel = .done,
         onSubmit: (() -> Void)? = nil,
-        onValueChange: @escaping (String) -> Void,
+        onValueChange: @escaping @MainActor @Sendable (String) -> Void,
         @ViewBuilder trailingContent: @escaping () -> TrailingContent
     ) {
         self.init(
-            text: Binding(get: { value }, set: onValueChange),
+            text: Binding(
+                get: { value },
+                set: { newValue in
+                    MainActor.assumeIsolated { onValueChange(newValue) }
+                }
+            ),
             label: label,
             placeholder: placeholder,
             supportingText: supportingText,
@@ -230,10 +235,15 @@ public extension ElectraTextField where TrailingContent == EmptyView {
         leadingSystemImage: String? = nil,
         submitLabel: SubmitLabel = .done,
         onSubmit: (() -> Void)? = nil,
-        onValueChange: @escaping (String) -> Void
+        onValueChange: @escaping @MainActor @Sendable (String) -> Void
     ) {
         self.init(
-            text: Binding(get: { value }, set: onValueChange),
+            text: Binding(
+                get: { value },
+                set: { newValue in
+                    MainActor.assumeIsolated { onValueChange(newValue) }
+                }
+            ),
             label: label,
             placeholder: placeholder,
             supportingText: supportingText,
