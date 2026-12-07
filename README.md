@@ -14,7 +14,7 @@ Add `ElectraDesignSystem` to any Xcode project via **File → Add Package Depend
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/<your-org>/electra-design-system-ios.git", from: "1.0.0")
+    .package(url: "https://github.com/jiheneme/iOSDS.git", from: "1.0.0")
 ]
 ```
 
