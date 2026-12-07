@@ -25,7 +25,7 @@ Then add `"ElectraDesignSystem"` to your target's dependencies.
 - **Strict Token Layering**: `Components` → `ComponentTokens` / `Foundations` → `SemanticTokens` → `Primitives` (`internal enum ElectraPrimitives`). Components never access raw primitives, hex values, or hardcoded layout dimensions.
 - **100% Domain-Agnostic**: Zero business-specific concepts (`charging`, `loyalty`, `access passes`, etc.). Feature screens specialize components via semantic parameters (`tone`, `variant`, `colors`, `textStyle`, `shape`, `contentPadding`).
 - **One Component Per File**: Each visual component and `*Defaults` contract lives in its own dedicated Swift file (`Badge/`, `BottomSheet/`, `Button/`, `Card/`, `Divider/`, `Feedback/`, `Input/`, `Navigation/`).
-- **Non-Rendering Foundations**: `Foundations/` defines contracts only (`Spacing`, `Shapes`, `Elevation`, `Iconography`, `Motion`, `Typography`, `Theme`). Rendering dividers belong in `Components/Divider/ElectraDivider.swift`.
+- **Non-Rendering Foundations**: `Foundations/` defines contracts only (`Spacing`, `Shapes`, `Elevation`, `Iconography`, `Motion`, `Typography`, `Theme`). 
 - **Localized Strings & Isolated Previews**: Built-in accessibility and preview labels come from `Resources/{en,fr}.lproj/Localizable.strings` via `ElectraStrings` (`Bundle.module`), and all `#Preview` blocks are wrapped in `#if DEBUG` inside `Previews/ElectraDesignSystemPreviews.swift`.
 
 ## Component Inventory
